@@ -1,0 +1,8 @@
+{
+  "properties": [
+    {
+      "name": "server.port.tcp",
+      "type": "java.lang.String",
+      "description": "Description for server.port.tcp."
+  }
+] }

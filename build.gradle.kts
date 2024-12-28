@@ -1,0 +1,54 @@
+plugins {
+    java
+    id("org.springframework.boot") version "3.4.1"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+group = "org.entel"
+version = "0.0.1-SNAPSHOT"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom(configurations.annotationProcessor.get())
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("io.netty:netty-all:4.1.88.Final")
+    compileOnly("org.projectlombok:lombok")
+    annotationProcessor("org.projectlombok:lombok")
+    // Dependencia principal de MapStruct
+    implementation("com.fasterxml.jackson.core:jackson-databind")  // Para serializar/deserializar JSON
+    // https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf
+    implementation("org.thymeleaf:thymeleaf:3.1.2.RELEASE")
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
+
+    implementation("org.mapstruct:mapstruct:1.5.5.Final") // Usa la versión más reciente disponible
+    // Dependencia para el procesador de MapStruct (para generación de código)
+    annotationProcessor("org.mapstruct:mapstruct-processor:1.5.5.Final")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
+    implementation("org.springframework.boot:spring-boot-starter-cache:3.3.4")
+    implementation ("me.paulschwarz:spring-dotenv:3.0.0")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.kafka:spring-kafka")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.kafka:spring-kafka-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("mysql:mysql-connector-java:8.0.33") // Driver MySQL
+
+}
+
+tasks.withType<Test> {
+    useJUnitPlatform()
+}
