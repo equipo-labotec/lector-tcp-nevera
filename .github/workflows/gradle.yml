@@ -48,7 +48,7 @@ jobs:
       - name: Upload JAR file as artifact
         uses: actions/upload-artifact@v3
         with:
-          name: traccar-jar
+          name: tcp-Server-jar
           path: build/libs/tcp-Server-0.0.1-SNAPSHOT.jar  # Cambia este nombre si el archivo tiene otro nombre
 
   deploy:
