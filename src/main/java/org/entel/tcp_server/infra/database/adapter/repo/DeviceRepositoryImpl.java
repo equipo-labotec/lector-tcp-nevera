@@ -30,4 +30,19 @@ public class DeviceRepositoryImpl implements DeviceRepository {
                         .idConsumer(device.getIdConsumer())
                 .build()));
     }
+
+    @Override
+    public Device save(Device device) {
+        return deviceEntityMapper.toDto(deviceEntityRepository.save(deviceEntityMapper.toEntity(device)));
+    }
+
+    @Override
+    public void deleteDevice(Long deviceId) {
+        deviceEntityRepository.deleteById(deviceId);
+    }
+
+    @Override
+    public void deleteDeviceByImei(String imei) {
+        deviceEntityRepository.deleteByImei(imei);
+    }
 }

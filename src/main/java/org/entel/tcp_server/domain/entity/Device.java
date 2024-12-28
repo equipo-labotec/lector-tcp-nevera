@@ -1,8 +1,6 @@
 package org.entel.tcp_server.domain.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.ToString;
+import lombok.*;
 
 import java.io.Serializable;
 
@@ -12,10 +10,12 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Getter
 @ToString
+@Builder
+@Setter
 public class Device implements Serializable {
-    private final Long id;
-    private final String imei;
-    private final String password;
-    private final Long idConsumer;
+    private  Long id;
+    private  String imei;
+    private  String password;
+    private  Long idConsumer;
     private String topic;
 }

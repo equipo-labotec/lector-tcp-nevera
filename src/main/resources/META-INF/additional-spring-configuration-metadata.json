@@ -2,7 +2,7 @@
   "properties": [
     {
       "name": "server.port.tcp",
-      "type": "java.lang.String",
+      "type": "java.lang.Integer",
       "description": "Description for server.port.tcp."
   }
 ] }

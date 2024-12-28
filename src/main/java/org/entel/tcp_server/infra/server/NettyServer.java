@@ -12,18 +12,21 @@ import lombok.AllArgsConstructor;
 
 import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.app.port.output.PositionService;
+import org.entel.tcp_server.infra.config.AppConfigConstant;
 import org.entel.tcp_server.infra.config.KafkaProducerService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
 @AllArgsConstructor
-public class TCPSERVERNETTY implements CommandLineRunner {
+public class NettyServer implements CommandLineRunner {
     private final AuthDeviceService authDeviceService;
     private final PositionService deviceService;
     private final KafkaProducerService kafkaProducerService;
-    private static final int PORT = 12345;
-
+    private final AppConfigConstant appConfigConstant;
+    private final Logger logger = LoggerFactory.getLogger(NettyServer.class);
     public void startServer() throws InterruptedException {
         // Hilos para manejar conexiones
         EventLoopGroup bossGroup = new NioEventLoopGroup(1);  // Grupo principal (boss)
@@ -42,8 +45,8 @@ public class TCPSERVERNETTY implements CommandLineRunner {
                     .childOption(ChannelOption.SO_KEEPALIVE, true);
 
             // Iniciar el servidor en el puerto 12345
-            ChannelFuture future = serverBootstrap.bind(PORT).sync();
-            System.out.println("Servidor TCP iniciado en el puerto " + PORT);
+            ChannelFuture future = serverBootstrap.bind(appConfigConstant.getTcpServerPort()).sync();
+            logger.info("Servidor TCP iniciado en el puerto {}", appConfigConstant.getTcpServerPort());
             future.channel().closeFuture().sync();
         } finally {
             bossGroup.shutdownGracefully();

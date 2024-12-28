@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface DeviceEntityRepository extends JpaRepository<DeviceEntity, Long> {
     Optional<DeviceEntity> findByImei(String imei);
+
+    void deleteByImei(String imei);
 }

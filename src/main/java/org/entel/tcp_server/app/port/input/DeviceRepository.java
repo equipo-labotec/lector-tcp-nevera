@@ -8,5 +8,8 @@ import java.util.Optional;
 public interface DeviceRepository {
     Optional<Device>getDeviceByImei(String imi);
     Device saveDevice(CreateDeviceDTO device);
+    Device save(Device device);
+    void deleteDevice(Long deviceId);
 
+    void deleteDeviceByImei(String imei);
 }
