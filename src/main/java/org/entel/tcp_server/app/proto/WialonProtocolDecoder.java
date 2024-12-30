@@ -1,8 +1,8 @@
 package org.entel.tcp_server.app.proto;
 
 import lombok.AllArgsConstructor;
-import org.entel.tcp_server.app.constants.KEYS;
-import org.entel.tcp_server.app.constants.TypeDataPacket;
+import org.entel.tcp_server.app.constants.util.KEYS;
+import org.entel.tcp_server.app.constants.util.TypeDataPacket;
 import org.entel.tcp_server.app.helper.Parser;
 import org.entel.tcp_server.app.helper.PatternBuilder;
 import org.entel.tcp_server.app.util.UnitsConverter;

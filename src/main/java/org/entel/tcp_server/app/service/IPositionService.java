@@ -1,9 +1,9 @@
 package org.entel.tcp_server.app.service;
 
 import lombok.AllArgsConstructor;
-import org.entel.tcp_server.app.constants.ExtendedDataPacketStatus;
-import org.entel.tcp_server.app.constants.ShortDataPacketStatus;
-import org.entel.tcp_server.app.constants.TypeDataPacket;
+import org.entel.tcp_server.app.constants.util.ExtendedDataPacketStatus;
+import org.entel.tcp_server.app.constants.util.ShortDataPacketStatus;
+import org.entel.tcp_server.app.constants.util.TypeDataPacket;
 import org.entel.tcp_server.app.port.input.annotation.AppService;
 import org.entel.tcp_server.app.port.output.PositionService;
 import org.entel.tcp_server.app.proto.WialonProtocolDecoder;

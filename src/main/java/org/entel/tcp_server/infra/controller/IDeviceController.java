@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import java.net.URI;
 
-import static org.entel.tcp_server.app.constants.ApiManager.API_VERSION_V1;
+import static org.entel.tcp_server.app.constants.api.ApiManager.API_VERSION_V1;
 
 @RestController
 @RequestMapping(API_VERSION_V1 + "device")

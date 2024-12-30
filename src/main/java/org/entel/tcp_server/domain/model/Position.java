@@ -10,7 +10,7 @@ import lombok.ToString;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static org.entel.tcp_server.app.constants.KEYS.KEY_ALARM;
+import static org.entel.tcp_server.app.constants.util.KEYS.KEY_ALARM;
 
 
 @Data

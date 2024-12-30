@@ -1,9 +1,9 @@
 package org.entel.tcp_server.app.factory;
 
-import org.entel.tcp_server.app.constants.DataPacketError;
-import org.entel.tcp_server.app.constants.ExtendedDataPacketStatus;
-import org.entel.tcp_server.app.constants.ShortDataPacketStatus;
-import org.entel.tcp_server.app.constants.TypeDataPacket;
+import org.entel.tcp_server.app.constants.service.DataPacketError;
+import org.entel.tcp_server.app.constants.util.ExtendedDataPacketStatus;
+import org.entel.tcp_server.app.constants.util.ShortDataPacketStatus;
+import org.entel.tcp_server.app.constants.util.TypeDataPacket;
 
 import java.util.Map;
 import java.util.Optional;

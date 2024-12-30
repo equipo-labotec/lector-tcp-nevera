@@ -1,4 +1,4 @@
-package org.entel.tcp_server.app.constants;
+package org.entel.tcp_server.app.constants.service;
 
 public enum AuthResponse {
     AUTH_SUCCESSFUL,

@@ -5,9 +5,8 @@ import io.netty.channel.*;
 import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.handler.timeout.IdleStateHandler;
 import lombok.AllArgsConstructor;
-import org.entel.tcp_server.app.constants.DataPacketError;
-import org.entel.tcp_server.app.constants.StatusLogin;
-import org.entel.tcp_server.app.constants.TypeDataPacket;
+import org.entel.tcp_server.app.constants.util.StatusLogin;
+import org.entel.tcp_server.app.constants.util.TypeDataPacket;
 import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.app.port.output.PositionService;
 import org.entel.tcp_server.app.util.JsonUtil;
@@ -25,7 +24,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-import static org.entel.tcp_server.app.constants.DataPacketError.STRUCTURE_ERROR;
+import static org.entel.tcp_server.app.constants.service.DataPacketError.STRUCTURE_ERROR;
 import static org.entel.tcp_server.app.factory.ErrorDataPacketFactory.getErrorForDataPacket;
 
 @Component

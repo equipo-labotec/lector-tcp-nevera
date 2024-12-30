@@ -5,11 +5,12 @@ import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelOption;
 import io.netty.channel.EventLoopGroup;
+import io.netty.channel.epoll.EpollEventLoopGroup;
+import io.netty.channel.epoll.EpollServerSocketChannel;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import lombok.AllArgsConstructor;
-
 import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.app.port.output.PositionService;
 import org.entel.tcp_server.infra.config.AppConfigConstant;
@@ -27,24 +28,32 @@ public class NettyServer implements CommandLineRunner {
     private final KafkaProducerService kafkaProducerService;
     private final AppConfigConstant appConfigConstant;
     private final Logger logger = LoggerFactory.getLogger(NettyServer.class);
+
     public void startServer() throws InterruptedException {
-        // Hilos para manejar conexiones
-        EventLoopGroup bossGroup = new NioEventLoopGroup(1);  // Grupo principal (boss)
-        EventLoopGroup workerGroup = new NioEventLoopGroup();  // Grupo de trabajadores (worker)
+        // Configurar el número de hilos
+        int bossGroupThreads = 1;
+        int workerGroupThreads = 16;
+
+        // Usar EpollEventLoopGroup para Linux, de lo contrario usar NioEventLoopGroup
+        EventLoopGroup bossGroup = isLinux() ? new EpollEventLoopGroup(bossGroupThreads) : new NioEventLoopGroup(bossGroupThreads);
+        EventLoopGroup workerGroup = isLinux() ? new EpollEventLoopGroup(workerGroupThreads) : new NioEventLoopGroup(workerGroupThreads);
+
         try {
             ServerBootstrap serverBootstrap = new ServerBootstrap();
             serverBootstrap.group(bossGroup, workerGroup)
-                    .channel(NioServerSocketChannel.class)
+                    .channel(isLinux() ? EpollServerSocketChannel.class : NioServerSocketChannel.class)
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
-                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService,deviceService,kafkaProducerService));
+                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService, deviceService, kafkaProducerService));
                         }
                     })
-                    .option(ChannelOption.SO_BACKLOG, 128)
-                    .childOption(ChannelOption.SO_KEEPALIVE, true);
+                    .option(ChannelOption.SO_BACKLOG, 512)
+                    .option(ChannelOption.SO_RCVBUF, 1048576)
+                    .childOption(ChannelOption.SO_KEEPALIVE, true)
+                    .childOption(ChannelOption.TCP_NODELAY, true);
 
-            // Iniciar el servidor en el puerto 12345
+            // Iniciar el servidor en el puerto configurado
             ChannelFuture future = serverBootstrap.bind(appConfigConstant.getTcpServerPort()).sync();
             logger.info("Servidor TCP iniciado en el puerto {}", appConfigConstant.getTcpServerPort());
             future.channel().closeFuture().sync();
@@ -54,9 +63,12 @@ public class NettyServer implements CommandLineRunner {
         }
     }
 
+    private boolean isLinux() {
+        return System.getProperty("os.name").toLowerCase().contains("linux");
+    }
+
     @Override
     public void run(String... args) throws Exception {
         startServer();
     }
-
 }

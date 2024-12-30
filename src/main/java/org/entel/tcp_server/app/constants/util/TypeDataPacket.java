@@ -1,4 +1,4 @@
-package org.entel.tcp_server.app.constants;
+package org.entel.tcp_server.app.constants.util;
 
 public enum TypeDataPacket {
     SHORT,

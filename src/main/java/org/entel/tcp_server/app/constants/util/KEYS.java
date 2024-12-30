@@ -1,4 +1,4 @@
-package org.entel.tcp_server.app.constants;
+package org.entel.tcp_server.app.constants.util;
 
 public class KEYS {
     public static final String KEY_ORIGINAL = "raw";

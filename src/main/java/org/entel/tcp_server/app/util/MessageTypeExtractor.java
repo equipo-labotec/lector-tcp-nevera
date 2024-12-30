@@ -2,7 +2,7 @@ package org.entel.tcp_server.app.util;
 
 
 
-import org.entel.tcp_server.app.constants.TypeDataPacket;
+import org.entel.tcp_server.app.constants.util.TypeDataPacket;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
