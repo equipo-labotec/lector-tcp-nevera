@@ -15,6 +15,7 @@ import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.app.port.output.PositionService;
 import org.entel.tcp_server.infra.config.AppConfigConstant;
 import org.entel.tcp_server.infra.config.KafkaProducerService;
+import org.entel.tcp_server.infra.metrics.TCPMetrics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -27,6 +28,7 @@ public class NettyServer implements CommandLineRunner {
     private final PositionService deviceService;
     private final KafkaProducerService kafkaProducerService;
     private final AppConfigConstant appConfigConstant;
+    private final TCPMetrics tcpMetrics;
     private final Logger logger = LoggerFactory.getLogger(NettyServer.class);
 
     public void startServer() throws InterruptedException {
@@ -45,7 +47,7 @@ public class NettyServer implements CommandLineRunner {
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
-                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService, deviceService, kafkaProducerService));
+                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService, deviceService, kafkaProducerService,appConfigConstant,tcpMetrics));
                         }
                     })
                     .option(ChannelOption.SO_BACKLOG, 512)

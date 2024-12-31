@@ -31,6 +31,7 @@ dependencies {
     // https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-starter-webmvc-ui
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.1.0")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("io.micrometer:micrometer-registry-prometheus:1.11.2") // Micrometer para Prometheus
 
     implementation("com.fasterxml.jackson.core:jackson-databind")  // Para serializar/deserializar JSON
     // https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf
