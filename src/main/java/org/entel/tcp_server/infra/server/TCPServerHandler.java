@@ -223,7 +223,6 @@ public class TCPServerHandler extends ChannelInboundHandlerAdapter {
         // Si la autenticación falla o no está autorizada, cerrar la conexión
         if (authData.getCodeStatus().equals(StatusLogin.AUTH_FAILED) ||
                 authData.getCodeStatus().equals(StatusLogin.AUTH_NOT_AUTHORIZED)) {
-            tcpMetrics.decrementTcpConnections();
             log.warn("Autenticación fallida para el cliente. Cerrando la conexión...");
             ctx.close(); // Cierra la conexión
         }
