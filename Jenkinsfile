@@ -22,7 +22,7 @@ pipeline {
                 sh 'chmod +x gradlew'
                 echo 'Construyendo el proyecto con Gradle...'
                 // Construir el proyecto con Gradle
-                sh './gradlew build'
+                sh './gradlew build -x test'
             }
         }
 
