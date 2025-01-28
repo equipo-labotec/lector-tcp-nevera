@@ -15,21 +15,6 @@ pipeline {
             }
         }
 
-        stage('Prepare Environment') {
-            steps {
-                withCredentials([file(credentialsId: 'env-soyus-test', variable: 'SECRET_ENV_FILE')]) {
-                    echo 'Copiando el archivo .env al workspace...'
-                    sh 'ls -l $SECRET_ENV_FILE'  // Verifica que el archivo existe
-                    // Cambiar permisos de lectura para el archivo .env
-                    sh 'chmod +r $SECRET_ENV_FILE'
-                    // Copiar el archivo .env al workspace
-                    sh 'cp $SECRET_ENV_FILE $WORKSPACE/.env'
-                    // Asegura que el archivo .env tenga permisos de lectura y escritura
-                    sh 'chmod +rw $WORKSPACE/.env'
-                }
-            }
-        }
-
         stage('Build') {
             steps {
                 echo 'Dando permisos de ejecución a gradlew...'
