@@ -31,7 +31,7 @@ public class LoginFactory {
     }
     public static LoginWialon getLogin(String message) {
         // Comprobamos si el mensaje contiene la versión "2.0"
-        if (message.contains(";2.0;")) {
+        if (message.contains("#L#2.0;")) {
             return getLoginWialonV2(message);  // Contiene versión
         } else {
             return getLoginWialonV1(message);  // No contiene versión
