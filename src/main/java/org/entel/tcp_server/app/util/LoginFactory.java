@@ -19,9 +19,6 @@ public class LoginFactory {
     private static LoginWialon getLoginWialonV1(String message){
         log.info("mensaje por wialon v1 : {}",message);
         String password = ExtractLoginWialonUtils.extractPasswordV1(message);
-        if (Objects.equals(password, "NA")) {
-            password = "";
-        }
         log.info("password : {}",password);
         String imei = ExtractLoginWialonUtils.extractIMEIV1(message);
         return LoginWialon.builder()

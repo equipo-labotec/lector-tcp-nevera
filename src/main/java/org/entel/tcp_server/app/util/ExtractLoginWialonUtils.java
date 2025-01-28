@@ -3,6 +3,8 @@ package org.entel.tcp_server.app.util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Objects;
+
 public class ExtractLoginWialonUtils {
     private static final Logger log = LoggerFactory.getLogger(ExtractLoginWialonUtils.class);
 
@@ -26,6 +28,9 @@ public class ExtractLoginWialonUtils {
         String[] parts = message.split(";");
         if (parts.length > 2) {
             String password = parts[2].trim();
+            if (Objects.equals(password, "NA")) {
+                password = "";
+            }
             log.info("Password v2 : {}", password);
             return password;
         }
@@ -51,6 +56,9 @@ public class ExtractLoginWialonUtils {
             String[] parts = message.split(";");
             if (parts.length > 1) {
                 String password = parts[1].trim();
+                if (Objects.equals(password, "NA")) {
+                    password = "";
+                }
                 log.info("Password v1 : {}", password);
                 return password;
             }
