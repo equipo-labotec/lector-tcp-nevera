@@ -11,6 +11,7 @@ import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import lombok.AllArgsConstructor;
+import org.entel.tcp_server.app.port.input.PositionRepository;
 import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.app.port.output.PositionService;
 import org.entel.tcp_server.infra.config.AppConfigConstant;
@@ -29,6 +30,8 @@ public class NettyServer implements CommandLineRunner {
     private final KafkaProducerService kafkaProducerService;
     private final AppConfigConstant appConfigConstant;
     private final TCPMetrics tcpMetrics;
+    private final PositionRepository positionRepository;
+
     private final Logger logger = LoggerFactory.getLogger(NettyServer.class);
 
     public void startServer() throws InterruptedException {
@@ -47,7 +50,7 @@ public class NettyServer implements CommandLineRunner {
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
-                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService, deviceService, kafkaProducerService,appConfigConstant,tcpMetrics));
+                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService, deviceService, kafkaProducerService,appConfigConstant,positionRepository,tcpMetrics));
                         }
                     })
                     .option(ChannelOption.SO_BACKLOG, 512)

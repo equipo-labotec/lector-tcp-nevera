@@ -7,8 +7,11 @@ import org.entel.tcp_server.app.helper.Parser;
 import org.entel.tcp_server.app.helper.PatternBuilder;
 import org.entel.tcp_server.app.util.UnitsConverter;
 import org.entel.tcp_server.domain.model.Position;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
@@ -47,7 +50,7 @@ public class WialonProtocolDecoder {
             .groupEnd("?")
             .any()
             .compile();
-
+    private static final Logger log = LoggerFactory.getLogger(WialonProtocolDecoder.class);
 
 
     private Position decodePosition(String substring) {
@@ -107,7 +110,10 @@ public class WialonProtocolDecoder {
                     try {
                         if (key.equals("accuracy")) {
                             position.setAccuracy(Double.parseDouble(value));
-                        } else {
+                        }if (key.equals("iccid")){
+                            position.setIccid(value);
+                        }
+                        else {
                             position.set(key, Double.parseDouble(value));
                         }
                     } catch (NumberFormatException e) {

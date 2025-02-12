@@ -1,17 +1,15 @@
 package org.entel.tcp_server.infra.database.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity()
 @Table(name = "tbl_dispositivo", schema = "tcp_server",indexes = {
         @Index(name = "idx_imei", columnList = "imei"),
         @Index(name = "idx_consumidor_id", columnList = "consumidor_id")
 })
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder

@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.entel.tcp_server.app.constants.server.ProfileServerTcp;
 import org.entel.tcp_server.app.constants.util.StatusLogin;
 import org.entel.tcp_server.app.constants.util.TypeDataPacket;
+import org.entel.tcp_server.app.port.input.PositionRepository;
 import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.app.port.output.PositionService;
 import org.entel.tcp_server.app.util.JsonUtil;
@@ -39,6 +40,7 @@ public class TCPServerHandler extends ChannelInboundHandlerAdapter {
     private final PositionService deviceService;
     private final KafkaProducerService kafkaProducerService;
     private final AppConfigConstant appConfigConstant;
+    private final PositionRepository positionRepository;
     private final TCPMetrics tcpMetrics;
     // Clave para almacenar y recuperar AuthDeviceResponse
     private static final io.netty.util.AttributeKey<AuthDeviceResponse> AUTH_RESPONSE_KEY =
@@ -113,6 +115,7 @@ public class TCPServerHandler extends ChannelInboundHandlerAdapter {
 
                 DataPosition dataPacket = deviceService.getDataPacket(message, authResponseFromSession.getImei());
                 log.info("DataPacket procesado : {}", dataPacket);
+                positionRepository.saveOrUpdate(dataPacket.getPosition().getImei(),JsonUtil.toJson(dataPacket.getPosition()));
 
                 sendResponse(ctx, dataPacket.getMessageDecode());
             }
@@ -197,6 +200,7 @@ public class TCPServerHandler extends ChannelInboundHandlerAdapter {
                 log.info("DataPacket procesado: {}", dataPacket);
 
                 // Enviar posición al Kafka
+                positionRepository.saveOrUpdate(dataPacket.getPosition().getImei(),JsonUtil.toJson(dataPacket.getPosition()));
                 kafkaProducerService.sendPosition(authResponseFromSession.getTopic() ,dataPacket.getPosition() );
                 sendResponse(ctx, dataPacket.getMessageDecode());
             }

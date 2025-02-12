@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -241,4 +242,13 @@ public class Position {
         }
     }
 
+    public void set(String key, BigDecimal value) {
+        if (value != null) {
+            attributes.put(key, value.doubleValue());
+        }
+    }
+
+    public void setIccid(String iccid) {
+        attributes.put("iccid",iccid);
+    }
 }
