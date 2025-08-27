@@ -1,6 +1,7 @@
 package org.entel.tcp_server.domain.entity;
 
 import lombok.*;
+import org.entel.tcp_server.domain.enums.DeviceStatus;
 
 import java.io.Serializable;
 
@@ -18,4 +19,6 @@ public class Device implements Serializable {
     private  String password;
     private  Long idConsumer;
     private String topic;
+    private DeviceStatus status;
+
 }

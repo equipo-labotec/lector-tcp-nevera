@@ -6,6 +6,7 @@ import org.entel.tcp_server.app.port.input.DeviceRepository;
 import org.entel.tcp_server.app.port.input.annotation.AppService;
 import org.entel.tcp_server.app.port.output.AuthDeviceService;
 import org.entel.tcp_server.domain.entity.Device;
+import org.entel.tcp_server.domain.enums.DeviceStatus;
 import org.entel.tcp_server.domain.model.AuthDeviceResponse;
 import org.entel.tcp_server.domain.model.LoginWialon;
 
@@ -31,7 +32,9 @@ public class IAuthDeviceService implements AuthDeviceService {
 
     private AuthDeviceResponse buildAuthFailedResponse() {
         return AuthDeviceResponse.builder()
+                .id(0L)
                 .imei(EMPTY_STRING)
+                .deviceStatus(DeviceStatus.offline)
                 .codeStatus(StatusLogin.AUTH_FAILED)
                 .topic(EMPTY_STRING)
                 .build();
@@ -39,6 +42,8 @@ public class IAuthDeviceService implements AuthDeviceService {
 
     private AuthDeviceResponse buildNotAuthorizedResponse() {
         return AuthDeviceResponse.builder()
+                .id(0L)
+                .deviceStatus(DeviceStatus.offline)
                 .codeStatus(StatusLogin.AUTH_NOT_AUTHORIZED)
                 .imei(EMPTY_STRING)
                 .topic(EMPTY_STRING)
@@ -47,6 +52,8 @@ public class IAuthDeviceService implements AuthDeviceService {
 
     private AuthDeviceResponse buildSuccessfulResponse(Device device) {
         return AuthDeviceResponse.builder()
+                .id(device.getId())
+                .deviceStatus(DeviceStatus.online)
                 .imei(device.getImei())
                 .codeStatus(StatusLogin.AUTH_SUCCESSFUL)
                 .topic(device.getTopic())

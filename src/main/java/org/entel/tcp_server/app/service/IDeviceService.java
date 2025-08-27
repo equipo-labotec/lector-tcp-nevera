@@ -8,6 +8,7 @@ import org.entel.tcp_server.app.port.output.DeviceService;
 import org.entel.tcp_server.domain.dto.CreateDeviceDTO;
 import org.entel.tcp_server.domain.dto.UpdateDeviceDTO;
 import org.entel.tcp_server.domain.entity.Device;
+import org.entel.tcp_server.domain.enums.DeviceStatus;
 
 @AppService
 @AllArgsConstructor
@@ -35,5 +36,15 @@ public class IDeviceService implements DeviceService {
     @Override
     public void delete(String imei) {
         deviceRepository.deleteDeviceByImei(imei);
+    }
+
+    @Override
+    public void updateStatusDevice(Long id, DeviceStatus deviceStatus) {
+        deviceRepository.updateStatusDevice(id, deviceStatus);
+    }
+
+    @Override
+    public void updateStatusDevices(DeviceStatus deviceStatus) {
+        deviceRepository.updateStatusDevices(deviceStatus);
     }
 }

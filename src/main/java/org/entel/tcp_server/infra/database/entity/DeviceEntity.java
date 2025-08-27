@@ -2,6 +2,9 @@ package org.entel.tcp_server.infra.database.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.entel.tcp_server.domain.enums.DeviceStatus;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.Comment;
 
 @Entity()
 @Table(name = "tbl_dispositivo", schema = "tcp_server",indexes = {
@@ -30,4 +33,11 @@ public class DeviceEntity {
 
     @Column(name = "topic" ,nullable = false)
     private String topic;
+
+
+    @Column(name = "device_status", nullable = false)
+    @Enumerated(EnumType.STRING)
+    @ColumnDefault("'offline'")
+    @Comment("Estado del dispositivo online - offline - unknown")
+    private DeviceStatus status;
 }

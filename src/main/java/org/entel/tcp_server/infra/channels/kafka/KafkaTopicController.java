@@ -1,8 +1,9 @@
-package org.entel.tcp_server.infra.kafka;
+package org.entel.tcp_server.infra.channels.kafka;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Set;
@@ -10,6 +11,7 @@ import java.util.Set;
 @RestController
 @RequestMapping("/api/kafka/topics")
 @Tag(name = "Kafka Topics", description = "Operaciones relacionadas con los tópicos de Kafka")  // Etiqueta para agrupar los endpoints
+@ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class KafkaTopicController {
 
     private final KafkaTopicService kafkaTopicService;

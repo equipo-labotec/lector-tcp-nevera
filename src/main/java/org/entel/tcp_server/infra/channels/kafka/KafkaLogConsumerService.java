@@ -1,15 +1,16 @@
-package org.entel.tcp_server.infra.kafka;
+package org.entel.tcp_server.infra.channels.kafka;
 
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.util.Collections;
-import java.util.List;
 import java.util.Properties;
 
 @Service
+@ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class KafkaLogConsumerService {
 
     private final String bootstrapServers = "localhost:9092"; // Ajusta la URL según tu configuración

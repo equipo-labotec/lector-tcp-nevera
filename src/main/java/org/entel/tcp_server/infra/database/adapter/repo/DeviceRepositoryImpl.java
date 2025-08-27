@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.entel.tcp_server.app.port.input.DeviceRepository;
 import org.entel.tcp_server.domain.dto.CreateDeviceDTO;
 import org.entel.tcp_server.domain.entity.Device;
+import org.entel.tcp_server.domain.enums.DeviceStatus;
 import org.entel.tcp_server.infra.database.entity.DeviceEntity;
 import org.entel.tcp_server.infra.database.mapper.DeviceEntityMapper;
 import org.entel.tcp_server.infra.database.repo.DeviceEntityRepository;
@@ -44,5 +45,15 @@ public class DeviceRepositoryImpl implements DeviceRepository {
     @Override
     public void deleteDeviceByImei(String imei) {
         deviceEntityRepository.deleteByImei(imei);
+    }
+
+    @Override
+    public void updateStatusDevice(Long id, DeviceStatus deviceStatus) {
+        deviceEntityRepository.updateStatusById(id,deviceStatus);
+    }
+
+    @Override
+    public void updateStatusDevices(DeviceStatus deviceStatus) {
+        deviceEntityRepository.updateStatus(deviceStatus);
     }
 }

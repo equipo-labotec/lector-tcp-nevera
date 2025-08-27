@@ -4,5 +4,20 @@
       "name": "server.port.tcp",
       "type": "java.lang.Integer",
       "description": "Description for server.port.tcp."
-  }
-] }
+    },
+    {
+      "name": "app.kafka.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Description for app.kafka.enabled."
+    },
+    {
+      "name": "minutes.considering.device.status.unknown",
+      "type": "java.lang.String",
+      "description": "Description for minutes.considering.device.status.unknown."
+    },
+    {
+      "name": "seconds.considering.device.status.unknown",
+      "type": "java.lang.String",
+      "description": "Description for seconds.considering.device.status.unknown."
+    }
+  ] }

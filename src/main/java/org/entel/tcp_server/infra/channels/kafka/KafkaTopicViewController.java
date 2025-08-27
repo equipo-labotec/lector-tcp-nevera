@@ -1,16 +1,17 @@
-package org.entel.tcp_server.infra.kafka;
+package org.entel.tcp_server.infra.channels.kafka;
 
 import lombok.AllArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Set;
 
 @Controller
 @RequestMapping("/kafka")
 @AllArgsConstructor
+@ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class KafkaTopicViewController {
 
     private final KafkaTopicService kafkaTopicService;

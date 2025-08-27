@@ -11,11 +11,9 @@ import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import lombok.AllArgsConstructor;
-import org.entel.tcp_server.app.port.input.PositionRepository;
-import org.entel.tcp_server.app.port.output.AuthDeviceService;
-import org.entel.tcp_server.app.port.output.PositionService;
+import org.entel.tcp_server.app.port.output.DeviceService;
 import org.entel.tcp_server.infra.config.AppConfigConstant;
-import org.entel.tcp_server.infra.config.KafkaProducerService;
+import org.entel.tcp_server.infra.factory.TCPServerHandlerFactory;
 import org.entel.tcp_server.infra.metrics.TCPMetrics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,13 +23,10 @@ import org.springframework.stereotype.Component;
 @Component
 @AllArgsConstructor
 public class NettyServer implements CommandLineRunner {
-    private final AuthDeviceService authDeviceService;
-    private final PositionService deviceService;
-    private final KafkaProducerService kafkaProducerService;
     private final AppConfigConstant appConfigConstant;
     private final TCPMetrics tcpMetrics;
-    private final PositionRepository positionRepository;
-
+    private final DeviceService deviceService;
+    private final  TCPServerHandlerFactory tcpServerHandlerFactory;
     private final Logger logger = LoggerFactory.getLogger(NettyServer.class);
 
     public void startServer() throws InterruptedException {
@@ -49,8 +44,8 @@ public class NettyServer implements CommandLineRunner {
                     .channel(isLinux() ? EpollServerSocketChannel.class : NioServerSocketChannel.class)
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
-                        public void initChannel(SocketChannel ch) throws Exception {
-                            ch.pipeline().addLast(new TCPServerHandler(authDeviceService, deviceService, kafkaProducerService,appConfigConstant,positionRepository,tcpMetrics));
+                        public void initChannel(SocketChannel ch) {
+                            ch.pipeline().addLast(new TCPServerHandler(appConfigConstant,tcpMetrics,deviceService,tcpServerHandlerFactory));
                         }
                     })
                     .option(ChannelOption.SO_BACKLOG, 512)

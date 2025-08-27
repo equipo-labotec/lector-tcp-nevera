@@ -1,14 +1,16 @@
-package org.entel.tcp_server.infra.config;
+package org.entel.tcp_server.infra.channels.kafka;
 
 import lombok.AllArgsConstructor;
 import org.entel.tcp_server.domain.model.Position;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 @Service
 @AllArgsConstructor
+@ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class KafkaProducerService {
 
     private static final Logger log = LoggerFactory.getLogger(KafkaProducerService.class);

@@ -1,7 +1,8 @@
-package org.entel.tcp_server.infra.kafka;
+package org.entel.tcp_server.infra.channels.kafka;
 
 import org.apache.kafka.clients.admin.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.Properties;
 import java.util.Set;
 
 @Service
+@ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class KafkaTopicService {
 
     @Value("${spring.kafka.bootstrap-servers}")
